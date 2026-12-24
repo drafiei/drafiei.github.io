@@ -1,157 +1,919 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Davood Rafiei — Publications by Research Area</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research publications by Davood Rafiei, organized by research area, including natural language data access, structured data integration, language models, and information retrieval.">
+<meta name="color-scheme" content="light dark">
+<title>Publications by Research Area | Davood Rafiei</title>
 <style>
-:root { --bg:#f7f8fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#1d4ed8; }
-* { box-sizing: border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
-.container { max-width:1100px; margin:0 auto; padding:42px 22px 70px; }
-header { margin-bottom:28px; }
-h1 { font-size:2.15rem; line-height:1.15; margin:0 0 10px; }
-.subtitle { color:var(--muted); margin:0; max-width:760px; }
-.meta { margin-top:14px; color:var(--muted); font-size:.95rem; }
-.toc { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin:26px 0; box-shadow:0 1px 2px rgba(0,0,0,.04); }
-.toc h2 { font-size:1.05rem; margin:0 0 10px; }
-.toc ul { margin:0; padding-left:20px; columns:2; column-gap:40px; }
-section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:18px 0; box-shadow:0 1px 2px rgba(0,0,0,.04); }
-h2 { margin:0 0 14px; font-size:1.35rem; }
-ol { margin:0; padding-left:24px; }
-li { margin:9px 0; padding-left:3px; }
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.venue { color:var(--muted); }
-.badge { display:inline-block; font-size:.72rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 7px; margin-left:6px; vertical-align:1px; }
-footer { color:var(--muted); margin-top:26px; font-size:.92rem; }
-@media (max-width:720px) { .toc ul { columns:1; } h1 { font-size:1.75rem; } }
+:root{
+  color-scheme: light;
+  --bg:#f9f9f5;--surface:#fff;--ink:#202923;--muted:#56625b;--accent:#245a46;--accent-strong:#184533;--line:#dce1d9;--soft:#eef3ee;--focus:#165e9d;--award:#785417;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-strong);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.container{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.skip-link{position:absolute;left:12px;top:0;background:var(--surface);padding:12px;transform:translateY(-110%);z-index:20}
+.skip-link:focus{transform:translateY(4px)}
+.site-header{border-bottom:1px solid var(--line);background:var(--surface)}
+.site-header .container{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.identity{font-weight:700;text-decoration:none;color:var(--ink);font-size:1.05rem;letter-spacing:-.025em}
+.header-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem;font-weight:550}
+.header-links a{text-decoration:none}
+.header-links a:hover{text-decoration:underline}
+.hero{padding:44px 0 28px}
+.eyebrow{font-size:.9rem;color:var(--muted);margin:0 0 7px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.35rem,4vw,3.4rem);font-weight:500;line-height:1.12;margin:0 0 18px}
+.hero-bottom{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.summary{margin:0;font-size:.94rem;color:var(--muted)}
+.summary strong{color:var(--ink);font-weight:650}
+.profile-links{display:flex;align-items:center;gap:20px;font-size:.93rem;font-weight:600}
+.profile-links a{text-decoration:none}
+.profile-links a:hover{text-decoration:underline}
+.tools{padding:19px 20px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:30px}
+.controls{display:grid;grid-template-columns:minmax(220px,1fr) 150px 175px auto;gap:14px;align-items:end}
+.control{display:flex;flex-direction:column;gap:6px;min-width:0}
+label{font-size:.79rem;font-weight:650;color:var(--muted)}
+input,select,button{font:inherit}
+input,select{width:100%;height:42px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 12px}
+input::placeholder{color:var(--muted);opacity:.85}
+button{height:42px;font-size:.9rem;border-radius:7px;padding:8px 14px;font-weight:600;cursor:pointer;background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+button:hover{background:var(--line)}
+.result-status{margin:12px 0 0;color:var(--muted);font-size:.84rem}
+.layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:48px}
+.sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:14px 18px 18px 0;border-right:1px solid var(--line)}
+.sidebar h2{font:650 .82rem/1.2 system-ui,sans-serif;letter-spacing:.01em;color:var(--muted);margin:0 0 13px 12px}
+.topic-list{padding:0;margin:0;list-style:none}
+.topic-list li{margin:3px 0}
+.topic-list a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:var(--ink);text-decoration:none;font-size:.87rem;line-height:1.42;padding:9px 11px;border-radius:7px;border:1px solid transparent}
+.topic-list a:hover{background:var(--soft);color:var(--accent)}
+.topic-list a[aria-current="location"]{color:var(--accent);background:var(--soft);font-weight:650;border-color:var(--line)}
+.nav-count{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.area,.subarea{scroll-margin-top:24px}
+.area{margin-bottom:36px}
+.area:last-child{margin-bottom:0}
+.section-heading{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.area>.section-heading{border-bottom:2px solid var(--accent);padding:6px 0 9px;margin-bottom:8px}
+h2{font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.24;margin:0;font-weight:500}
+h3{font-size:1.05rem;line-height:1.4;margin:0;font-weight:670}
+.section-count{color:var(--muted);font-size:.81rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.subarea{margin-top:23px}
+.subarea>.section-heading{margin-bottom:5px}
+.publication-list{list-style:none;margin:0;padding:0}
+.publication{display:grid;grid-template-columns:47px minmax(0,1fr);column-gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.publication:last-child{border-bottom:0}
+.pub-year{font-size:.85rem;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums}
+.paper-title{font-size:1rem;font-weight:550;line-height:1.43;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.paper-title:hover{color:var(--accent);text-decoration:underline}
+.pub-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:4px}
+.pub-meta:empty{display:none}
+.venue{font-weight:500}
+.publication-note{font-size:.79rem;color:var(--accent);font-weight:600}
+.award{color:var(--award)}
+.project-link{font-size:.82rem;font-weight:600}
+.no-results{padding:30px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.no-results h2{font-size:1.3rem}
+.no-results p{margin-bottom:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.84rem}
+footer .container{display:flex;align-items:center;justify-content:space-between;gap:12px}
+footer a{font-weight:600}
+@media(max-width:900px){
+.container{width:calc(100% - 40px)}
+.layout{grid-template-columns:210px minmax(0,1fr);gap:24px}
+.controls{grid-template-columns:minmax(180px,1fr) 112px 150px auto;gap:10px}
+.sidebar{padding-right:12px}
+}
+@media(max-width:700px){
+.container{width:calc(100% - 32px)}
+.site-header .container{min-height:64px}
+.header-links{gap:14px;font-size:.83rem}
+.hero{padding:30px 0 22px}
+.hero-bottom{align-items:flex-start;flex-direction:column;gap:10px}
+.tools{padding:14px;margin-bottom:20px}
+.controls{grid-template-columns:1fr 1fr;gap:12px}
+.search-control{grid-column:1/-1}
+.controls button{grid-column:1/-1;justify-self:start}
+.layout{display:block}
+.sidebar{position:static;border-right:0;border-bottom:1px solid var(--line);max-height:none;padding:0 0 18px;margin-bottom:24px;overflow:visible}
+.sidebar h2{margin:0 0 8px}
+.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+.topic-list a{padding:7px 8px;font-size:.82rem;background:var(--soft)}
+.publication{grid-template-columns:40px minmax(0,1fr);gap:10px}
+.area{margin-bottom:30px}
+}
+@media(max-width:360px){.topic-list{grid-template-columns:1fr}.site-header .container{flex-wrap:wrap;padding-block:12px}.profile-links{gap:14px}}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#171f1b;--surface:#202923;--ink:#ecf2ed;--muted:#b3c0b8;--accent:#a4d7be;--accent-strong:#cfefde;--line:#3a4a40;--soft:#233b30;--focus:#8bc7ff;--award:#e1c07a}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+:root{color-scheme:light;--bg:white;--ink:black;--muted:#444;--accent:#222;--line:#bbb}
+.container{width:100%}
+.site-header,.tools,.sidebar,footer,.skip-link,.profile-links{display:none!important}
+.hero{padding:0 0 20px}
+.layout{display:block;padding-bottom:0}
+.publication{break-inside:avoid}
+.section-heading{break-after:avoid}
+h1{font-size:24pt}
+h2{font-size:16pt}
+a{color:#111}
+}
 </style>
 </head>
-<body>
-<div class="container">
-<header><h1>Davood Rafiei — Publications by Research Area</h1>
-(chronolofical ordering at <a href="https://scholar.google.com/citations?hl=en&user=lNxSDIwAAAAJ&view_op=list_works&sortby=pubdate">google scholar</a>, <a href="https://dblp.org/pid/r/DRafiei.html">dblp</a>)
-<section id="similarity-search"><h2>Similarity Search</h2><ol>
-<li><a href="https://dl.acm.org/doi/10.1145/253262.253264" rel="noopener" target="_blank">Similarity-based queries for time series data</a>. <span class="venue">SIGMOD 1997.</span></li>
-<li><a href="https://arxiv.org/pdf/cs.DB/9809033" rel="noopener" target="_blank">Efficient retrieval of similar time series</a>. <span class="venue">FODO 1998.</span></li>
-<li><a href="https://ieeexplore.ieee.org/iel5/69/19002/00877502.pdf" rel="noopener" target="_blank">Querying time series data based on similarity</a>. <span class="venue">TKDE 2002.</span></li>
-<li><a href="https://dl.acm.org/doi/10.1007/s007780100059" rel="noopener" target="_blank">Efficient retrieval of similar shapes</a>. <span class="venue">VLDB Journal 2002.</span></li>
-<li><a href="https://web.archive.org/web/20170705095840id_/http://webdocs.cs.ualberta.ca/~drafiei/papers/xml-sim05.pdf" rel="noopener" target="_blank">Finding syntactic similarities between XML documents</a>. <span class="venue">Hypertext and Hypermedia 2005.</span></li>
-<li><a href="https://ieeexplore.ieee.org/document/1617387" rel="noopener" target="_blank">Efficiently evaluating order preserving similarity queries over historical market-basket data</a>. <span class="venue">ICDE 2006.</span></li>
-<li><a href="https://www.vldb.org/pvldb/vol1/1453953.pdf" rel="noopener" target="_blank">On efficiently searching trajectories and archival data for historical similarities</a>. <span class="venue">VLDB 2008.</span></li>
-</ol></section>
-
-<section id="streaming-data-management"><h2>Streaming Data Management</h2><ol>
-<li><a href="https://dl.acm.org/doi/pdf/10.1145/1142473.1142477" rel="noopener" target="_blank">Approximately detecting duplicates for streaming data using stable bloom filters</a>. <span class="venue">SIGMOD 2006.</span></li>
-<li><a href="https://webdocs.cs.ualberta.ca/~drafiei/papers/cmm.pdf" rel="noopener" target="_blank">New estimation algorithms for streaming data: Count-min can do more</a>. <span class="venue">2007.</span></li>
-<li><a href="https://ieeexplore.ieee.org/document/8731409" rel="noopener" target="_blank">Top-k frequent term queries on streaming data</a>. <span class="venue">ICDE 2019.</span></li>
-<li><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8613820" rel="noopener" target="_blank">Similarity join and similarity self-join size estimation in a streaming environment</a>. <span class="venue">TKDE 2019.</span></li>
-</ol></section>
-
-<section id="web-search-and-question-answering"><h2>Web Search and Question Answering</h2><ol>
-<section id="web-search-and-ir"><h3>Web Search and Information Retrieval</h3><ol>
-<li><a href="https://www.sciencedirect.com/science/article/pii/S1389128600000785" rel="noopener" target="_blank">What is this page known for? Computing web page reputations</a>. <span class="venue">WWW 2000.</span></li>
-<li><a href="http://sites.computer.org/debull/A00sept/A00SEP-CD.pdf#page=11" rel="noopener" target="_blank">What do the neighbours think? Computing Web page reputations</a>. <span class="venue">IEEE Data Engineering Bulletin 2000.</span></li>
-<li><a href="https://www.academia.edu/3144471/An_autonomous_page_ranking_method_for_metasearch_engines" rel="noopener" target="_blank">An autonomous page ranking method for metasearch engines</a>. <span class="venue">WWW 2002.</span></li>
-<li><a href="https://ualberta.scholaris.ca/bitstreams/50165afc-0ddd-4ea6-9c96-8cd5e9152284" rel="noopener" target="_blank">Focused co-citation: Improving the retrieval of related pages on the web</a>. <span class="venue">WWW 2004.</span></li>
-<li><a href="https://dl.acm.org/doi/pdf/10.1145/1062745.1062888" rel="noopener" target="_blank">ALVIN: a system for visualizing large networks</a>. <span class="venue">WWW 2005.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/1083356.1083413" rel="noopener" target="_blank">Bulk loading large collections of hyperlinked resources</a>. <span class="venue">Hypertext and Hypermedia 2005.</span></li>
-<li><a href="https://dl.acm.org/doi/pdf/10.1145/1148170.1148344" rel="noopener" target="_blank">Dewild: a tool for searching the web using wild cards</a>. <span class="venue">SIGIR 2006.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/1645953.1646270" rel="noopener" target="_blank">Data extraction from the web using wild card queries</a>. <span class="venue">CIKM 2009.</span></li>
-<li><a href="https://dl.acm.org/doi/pdf/10.1145/1772690.1772770" rel="noopener" target="_blank">Diversifying web search results</a>. <span class="venue">WWW 2010.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/1645953.1646274" rel="noopener" target="_blank">Answer typing for information retrieval</a>. <span class="venue">CIKM 2009.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/1871437.1871527" rel="noopener" target="_blank">Index structures for efficiently searching natural language text</a>. <span class="venue">CIKM 2010.</span></li>
-</ol></section>
-<section id="qa"><h3>Question Answering</h3><ol>
-<li><a href="https://aclanthology.org/E09-1076.pdf" rel="noopener" target="_blank">Flexible answer typing with discriminative preference ranking</a>. <span class="venue">EACL 2009.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3477495.3531793" rel="noopener" target="_blank">Detecting frozen phrases in open-domain question answering</a>. <span class="venue">SIGIR 2022.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3539618.3592011" rel="noopener" target="_blank">Limitations of open-domain question answering benchmarks for document-level reasoning</a>. <span class="venue">SIGIR 2023.</span></li>
-<li><a href="https://aclanthology.org/2023.acl-long.307/" rel="noopener" target="_blank">Evaluating open-domain question answering in the era of large language models</a>. <span class="venue">ACL 2023.</span></li>
-<li><a href="https://arxiv.org/abs/2508.15085" rel="noopener" target="_blank">LongRecall: A structured approach for robust recall evaluation in long-form text</a>. <span class="venue">arXiv 2025.</span></li>
-<li><a href="https://arxiv.org/abs/2510.14278" rel="noopener" target="_blank">Prism: Agentic retrieval with llms for multi-hop question answering</a>. <span class="venue"> EMNLP 2026.</span></li>
-<li><a href="https://aclanthology.org/2026.gem-main.84/" rel="noopener" target="_blank">Do nugget-based evaluation patterns generalize to list-QA?</a>. <span class="venue">GEM @ ACL 2026.</span></li>
-</ol></section>
+<body id="top">
+<a class="skip-link" href="#publications">Skip to publications</a>
+<header class="site-header">
+  <div class="container">
+    <a class="identity" href="https://drafiei.github.io/">Davood Rafiei</a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="https://drafiei.github.io/">Home</a>
+      <a href="https://dalilab.ca/">DaLI Lab</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="hero">
+    <p class="eyebrow">Professor of Computing Science · University of Alberta</p>
+    <h1>Publications by research area</h1>
+    <div class="hero-bottom">
+      <p class="summary"><strong>83</strong> publications · <strong>9</strong> research areas · 1997–2027</p>
+      <div class="profile-links" aria-label="Bibliographic profiles">
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=lNxSDIwAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar <span aria-hidden="true">↗</span></a>
+        <a href="https://dblp.org/pid/r/DRafiei.html">DBLP <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <section class="tools" aria-label="Search and filter publications" hidden>
+    <div class="controls">
+      <label class="control search-control" for="search">Search publications
+        <input type="search" id="search" placeholder="Title, topic, venue or year" autocomplete="off">
+      </label>
+      <label class="control" for="year">Year
+        <select id="year"><option value="">All years</option></select>
+      </label>
+      <label class="control" for="sort">Sort within each area
+        <select id="sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
+      </label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
+  </section>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Research areas">
+      <h2>Research areas</h2>
+      <ul class="topic-list">
+<li><a href="#natural-language-interfaces-to-databases" data-nav="natural-language-interfaces-to-databases"><span>Natural Language Data Access</span><span class="nav-count">14</span></a></li>
+<li><a href="#structured-data-understanding-and-integration" data-nav="structured-data-understanding-and-integration"><span>Structured Data Understanding and Integration</span><span class="nav-count">23</span></a></li>
+<li><a href="#language-technologies" data-nav="language-technologies"><span>Language Models and Agents</span><span class="nav-count">6</span></a></li>
+<li><a href="#web-search-and-question-answering" data-nav="web-search-and-question-answering"><span>Web Search and Question Answering</span><span class="nav-count">18</span></a></li>
+<li><a href="#benchmarking" data-nav="benchmarking"><span>Benchmarks</span><span class="nav-count">1</span></a></li>
+<li><a href="#similarity-search" data-nav="similarity-search"><span>Similarity Search</span><span class="nav-count">7</span></a></li>
+<li><a href="#streaming-data-management" data-nav="streaming-data-management"><span>Streaming Data Management</span><span class="nav-count">4</span></a></li>
+<li><a href="#database-systems" data-nav="database-systems"><span>Storage and Indexing</span><span class="nav-count">2</span></a></li>
+<li><a href="#data-mining-and-network-analysis" data-nav="data-mining-and-network-analysis"><span>Data Mining and Network Analysis</span><span class="nav-count">8</span></a></li>
+      </ul>
+    </nav>
+    <article id="publications" aria-label="Publication list" tabindex="-1">
+      <div class="no-results" hidden>
+        <h2>No matching publications</h2>
+        <p>Try a different search term or reset the filters.</p>
+      </div>
+<section id="natural-language-interfaces-to-databases" class="area" data-area="Natural Language Data Access" aria-labelledby="natural-language-interfaces-to-databases-heading">
+<div class="section-heading"><h2 id="natural-language-interfaces-to-databases-heading">Natural Language Data Access</h2><span class="section-count" aria-label="14 publications">14</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2026.findings-eacl.236/">Rethinking schema linking: A context-aware bidirectional retrieval approach for text-to-sql</a>
+        <div class="pub-meta"><span class="venue">EACL</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ojs.aaai.org/index.php/AAAI/article/view/40523">Confidence estimation for text-to-sql in large language models</a>
+        <div class="pub-meta"><span class="venue">AAAI</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/11558684">How far can they map? Probing llm capabilities for cross-schema sql generation</a>
+        <div class="pub-meta"><span class="venue">Beyond SQL @ ICDE</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/10.14778/3797919.3797935">SQL-exchange: Transforming SQL queries across domains</a>
+        <div class="pub-meta"><span class="venue">VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://research.ibm.com/publications/text-to-sql-evaluation-toolkit">Text-to-SQL evaluation toolkit</a>
+        <div class="pub-meta"><span class="venue">VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2605.02815">FlexSQL: Flexible exploration and execution make better text-to-SQL agents</a>
+        <div class="pub-meta"><span class="venue">COLM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2604.27261">SynSQL: Synthesizing relational databases for robust evaluation of text-to-SQL systems</a>
+        <div class="pub-meta"><span class="venue">arXiv</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2510.04919">Do LLMs align with my task? Evaluating text-to-SQL via dataset alignment</a>
+        <div class="pub-meta"><span class="venue">arXiv</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://nlidb.github.io/book/">Natural language interfaces to databases</a>
+        <div class="pub-meta"><span class="venue">Springer Book</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2024.findings-emnlp.481/">DTS-SQL: Decomposed text-to-sql with small large language models</a>
+        <div class="pub-meta"><span class="venue">EMNLP</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2403.16204">SQL-Encoder: Improving NL2SQL in-context learning through a context-aware encoder</a>
+        <div class="pub-meta"><span class="venue">arXiv</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html">DIN-SQL: Decomposed in-context learning of text-to-SQL with self-correction</a>
+        <div class="pub-meta"><span class="venue">NeurIPS</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2023.emnlp-main.99/">Evaluating cross-domain text-to-SQL models and benchmarks</a>
+        <div class="pub-meta"><span class="venue">EMNLP</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2018">
+      <span class="pub-year">2018</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://link.springer.com/book/10.1007/978-3-031-01862-6">Natural language data management and interfaces</a>
+        <div class="pub-meta"><span class="venue">Morgan &amp; Claypool Book</span></div>
+      </div>
+    </li>
+</ul>
 </section>
-
-<section id="natural-language-interfaces-to-databases"><h2>Natural Language Data Access</h2><ol>
-<li><a href="https://link.springer.com/book/10.1007/978-3-031-01862-6" rel="noopener" target="_blank">Natural language data management and interfaces</a>. <span class="venue">Morgan &amp; Claypool Book, 2018.</span></li>
-<li><a href="https://nlidb.github.io/book/" rel="noopener" target="_blank">Natural language interfaces to databases</a>. <span class="venue">Springer Book, 2024.</span></li>
-<li><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html" rel="noopener" target="_blank">DIN-SQL: Decomposed in-context learning of text-to-SQL with self-correction</a>. <span class="venue">NeurIPS 2023.</span></li>
-<li><a href="https://aclanthology.org/2023.emnlp-main.99/" rel="noopener" target="_blank">Evaluating cross-domain text-to-SQL models and benchmarks</a>. <span class="venue">EMNLP 2023.</span></li>
-<li><a href="https://aclanthology.org/2024.findings-emnlp.481/" rel="noopener" target="_blank">DTS-SQL: Decomposed text-to-sql with small large language models</a>. <span class="venue">EMNLP 2024.</span></li>
-<li><a href="https://arxiv.org/abs/2403.16204" rel="noopener" target="_blank">SQL-Encoder: Improving NL2SQL in-context learning through a context-aware encoder</a>. <span class="venue">arXiv 2024.</span></li>
-<li><a href="https://arxiv.org/abs/2510.04919" rel="noopener" target="_blank">Do LLMs align with my task? Evaluating text-to-SQL via dataset alignment</a>. <span class="venue">arXiv 2025.</span></li>
-<li><a href="https://aclanthology.org/2026.findings-eacl.236/" rel="noopener" target="_blank">Rethinking schema linking: A context-aware bidirectional retrieval approach for text-to-sql</a>. <span class="venue">EACL 2026.</span></li>
-<li><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40523" rel="noopener" target="_blank">Confidence estimation for text-to-sql in large language models</a>. <span class="venue">AAAI 2026.</span></li>
-<li><a href="https://ieeexplore.ieee.org/abstract/document/11558684" rel="noopener" target="_blank">How far can they map? Probing llm capabilities for cross-schema sql generation</a>. <span class="venue">Beyond SQL @ ICDE 2026.</span></li>
-<li><a href="https://dl.acm.org/doi/10.14778/3797919.3797935" rel="noopener" target="_blank">SQL-exchange: Transforming SQL queries across domains</a>. <span class="venue">VLDB 2026.</span></li>
-<li><a href="https://research.ibm.com/publications/text-to-sql-evaluation-toolkit" rel="noopener" target="_blank">Text-to-SQL evaluation toolkit</a>. <span class="venue">VLDB 2026.</span></li>
-<li><a href="https://arxiv.org/abs/2605.02815" rel="noopener" target="_blank">FlexSQL: Flexible exploration and execution make better text-to-SQL agents</a>. <span class="venue">COLM 2026.</span></li>
-<li><a href="https://arxiv.org/abs/2604.27261" rel="noopener" target="_blank">SynSQL: Synthesizing relational databases for robust evaluation of text-to-SQL systems</a>. <span class="venue">arXiv 2026.</span></li>
-</ol></section>
-
-<section id="structured-data-understanding-and-integration"><h2>Structured Data Understanding and Integration</h2><ol>
-<section id="semantic-understanding-of-structured-data"><h3>Semantic Understanding of Structured Data</h3><ol>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3583780.3615046" rel="noopener" target="_blank">SAND: semantic annotation of numeric data in web tables</a>. <span class="venue">CIKM 2023.</span></li>
-<li><a href="https://tabular-data-analysis.github.io/tada2025/papers/TaDA25_2.pdf" rel="noopener" target="_blank">Improving Column Type Annotation Using Large Language Models</a>. <span class="venue">TaDA @ VLDB 2023.</span></li>
-<li><a href="https://aclanthology.org/2024.naacl-long.320/" rel="noopener" target="_blank">TabSQLify: Enhancing reasoning capabilities of LLMs through table decomposition</a>. <span class="venue">NAACL 2024.</span></li>
-<li><a href="https://aclanthology.org/2024.findings-emnlp.203/" rel="noopener" target="_blank">NormTab: Improving symbolic reasoning in LLMs through tabular data normalization</a>. <span class="venue">EMNLP 2024.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3701716.3715530" rel="noopener" target="_blank">Evaluating Column Type Annotation Models and Benchmarks</a>. <span class="venue">WWW 2025.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3696410.3714701" rel="noopener" target="_blank">MixedSAND: Semantic Annotation of Mixed-unit Numeric Data</a>. <span class="venue">WWW 2025.</span></li>
-<li><a href="https://aclanthology.org/2025.naacl-industry.65/" rel="noopener" target="_blank">eC-Tab2Text: Aspect-based text generation from e-commerce product tables</a>. <span class="venue">NAACL 2025.</span></li>
-</ol></section>
-
-<section id="data-integration-transformation-and-cleaning"><h3>Data Integration, Transformation, and Preparation</h3><ol>
-<li><a href="https://ieeexplore.ieee.org/abstract/document/9835195" rel="noopener" target="_blank">Efficiently transforming tables for joinability</a>. <span class="venue">ICDE 2022.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3490100.3516452" rel="noopener" target="_blank">BareTQL: An interactive system for searching and extraction of open data tables</a>. <span class="venue">IUI 2022.</span></li>
-<li><a href="https://ceur-ws.org/Vol-3462/TADA2.pdf" rel="noopener" target="_blank">Table union search with preferences</a>. <span class="venue">TaDA@VLDB 2023.</span></li>
-<li><a href="https://arxiv.org/abs/2111.09917" rel="noopener" target="_blank">Interactive set discovery</a>. <span class="venue">EDBT 2023.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3639279" rel="noopener" target="_blank">DTT: An example-driven tabular transformer for joinability by leveraging large language models</a>. <span class="venue">SIGMOD 2024.</span></li>
-<li><a href="https://www.vldb.org/pvldb/vol18/p3826-nobari.pdf" rel="noopener" target="_blank">TabulaX: Leveraging Large Language Models for Multi-Class Table Transformations</a>. <span class="venue">VLDB 2024.</span></li>
-<li><a href="https://link.springer.com/chapter/10.1007/978-3-031-70626-4_9" rel="noopener" target="_blank">GXJoin: Generalized cell transformations for explainable joinability</a>. <span class="venue">ADBIS 2024.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3701716.3715600" rel="noopener" target="_blank">WebTableX: Efficiently discovering web table transformations through sampling</a>. <span class="venue">CIKM 2025.</span></li>
-<li><a href="https://arxiv.org/abs/2506.16616" rel="noopener" target="_blank">LDI: Localized data imputation for text-rich tables</a>. <span class="venue">TaDA@VLDB 2026.</span></li>
-  <li><a href="https://arxiv.org/abs/2608.04390" rel="noopener" target="_blank">EdgeLM: Edge Demonstrations for Language Models' Table Understandings</a>. <span class="venue">arXiv 2026.</span></li>
-</ol></section>
-
-<section id="entity-resolution-and-knowledge-grounding"><h3>Entity Resolution and Disambiguation</h3><ol>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/2983323.2983795" rel="noopener" target="_blank">Geotagging named entities in news and online documents</a>. <span class="venue">CIKM 2016.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3178876.3186027" rel="noopener" target="_blank">A coherent unsupervised model for toponym resolution</a>. <span class="venue">WWW 2018.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3178876.3186078" rel="noopener" target="_blank">Strategies for geographical scoping and improving a gazetteer</a>. <span class="venue">WWW 2018.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3459637.3482135" rel="noopener" target="_blank">Location-aware named entity disambiguation</a>. <span class="venue">CIKM 2021.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3511808.3557673" rel="noopener" target="_blank">Probing the robustness of pre-trained language models for entity matching</a>. <span class="venue">CIKM 2022.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/3583780.3615172" rel="noopener" target="_blank">Product entity matching via tabular data</a>. <span class="venue">CIKM 2023.</span></li>
-</ol></section>
+<section id="structured-data-understanding-and-integration" class="area" data-area="Structured Data Understanding and Integration" aria-labelledby="structured-data-understanding-and-integration-heading">
+<div class="section-heading"><h2 id="structured-data-understanding-and-integration-heading">Structured Data Understanding and Integration</h2><span class="section-count" aria-label="23 publications">23</span></div>
+<section id="semantic-understanding-of-structured-data" class="subarea" data-area="Semantic Understanding of Structured Data" aria-labelledby="semantic-understanding-of-structured-data-heading">
+<div class="section-heading"><h3 id="semantic-understanding-of-structured-data-heading">Semantic Understanding of Structured Data</h3><span class="section-count" aria-label="7 publications">7</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://tabular-data-analysis.github.io/tada2025/papers/TaDA25_2.pdf">Improving Column Type Annotation Using Large Language Models</a>
+        <div class="pub-meta"><span class="venue">TaDA @ VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3701716.3715530">Evaluating Column Type Annotation Models and Benchmarks</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3696410.3714701">MixedSAND: Semantic Annotation of Mixed-unit Numeric Data</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2025.naacl-industry.65/">eC-Tab2Text: Aspect-based text generation from e-commerce product tables</a>
+        <div class="pub-meta"><span class="venue">NAACL</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2024.naacl-long.320/">TabSQLify: Enhancing reasoning capabilities of LLMs through table decomposition</a>
+        <div class="pub-meta"><span class="venue">NAACL</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2024.findings-emnlp.203/">NormTab: Improving symbolic reasoning in LLMs through tabular data normalization</a>
+        <div class="pub-meta"><span class="venue">EMNLP</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3583780.3615046">SAND: semantic annotation of numeric data in web tables</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+</ul>
 </section>
-
-<section id="language-technologies"><h2>Language Models and Agents</h2><ol>
-<li><a href="https://aclanthology.org/2024.emnlp-main.277/" rel="noopener" target="_blank">KidLM: Advancing language models for children–early insights and future directions</a>. <span class="venue">EMNLP 2024, Best Resource Paper Award.</span></li>
-<li><a href="https://aclanthology.org/2025.emnlp-main.136/" rel="noopener" target="_blank">SurveyGen: Quality-aware scientific survey generation with large language models</a>. <span class="venue">EMNLP 2025.</span></li>
-<li><a href="https://arxiv.org/pdf/2509.00285" rel="noopener" target="_blank">OpinioRAG: Towards generating user-centric opinion highlights from large-scale online reviews </a>. <span class="venue">COLM 2025.</span></li>
-<li><a href="https://arxiv.org/pdf/2609.05938" rel="noopener" target="_blank">SurveyAgent-HKA: A multi-agent framework for scientific survey generation with LLMs and human knowledge augmentation </a>. <span class="venue">Knowledge-Based Systems, 2026.</span></li>
-<li><a href="https://arxiv.org/abs/2604.04204" rel="noopener" target="_blank">How Does "English (US)" Become the Default? Triangulating Structural Bias Towards American English Across the LLM Pipeline </a>. <span class="venue">ICLR 2027 (to appear). [<a href="https://tafseer-nayeem.github.io/LLM-structural-bias/">project page</a>]</span></li>
-<li><a href="https://arxiv.org/abs/2612.33806" rel="noopener" target="_blank">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary </a>. <span class="venue">ICLR 2027 (to appear).[<a href="https://tafseer-nayeem.github.io/LexCore/">project page</a>]</span></li>
-</ol></section>
-
-<section id="database-systems"><h2>Storage and Indexing</h2><ol>
-<li><a href="https://link.springer.com/chapter/10.1007/11823728_3" rel="noopener" target="_blank">Bulk loading a linear hash file</a>. <span class="venue">DaWAK 2006.</span></li>
-<li><a href="http://vldb.org/pvldb/vol5/p1316_piroozchubak_vldb2012.pdf" rel="noopener" target="_blank">Efficient indexing and querying over syntactically annotated trees</a>. <span class="venue">VLDB 2012.</span></li>
-</ol></section>
-
-<section id="data-mining-and-network-analysis"><h2>Data Mining and Network Analysis</h2><ol>
-<li><a href="https://ieeexplore.ieee.org/abstract/document/1532819" rel="noopener" target="_blank">Effectively visualizing large networks through sampling</a>. <span class="venue">IEEE Visualization 2005.</span></li>
-<li><a href="https://dl.acm.org/doi/pdf/10.1145/2309996.2310001" rel="noopener" target="_blank">Leveraging editor collaboration patterns in Wikipedia</a>. <span class="venue">Hypertext and Hypermedia 2012.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/2492517.2492527" rel="noopener" target="_blank">Predicting political preference of Twitter users</a>. <span class="venue">SNAM 2013.</span></li>
-<li><a href="https://epubs.siam.org/doi/abs/10.1137/1.9781611974348.4" rel="noopener" target="_blank">Finding surprisingly frequent patterns of variable lengths in sequence data</a>. <span class="venue">SDM 2016.</span></li>
-<li><a href="https://ieeexplore.ieee.org/abstract/document/7817105" rel="noopener" target="_blank">Tracking User Activities and Marketplace Dynamics in Classified Ads</a>. <span class="venue">WI 2016.</span></li>
-<li><a href="https://dl.acm.org/doi/abs/10.1145/2912845.2912849" rel="noopener" target="_blank">Characterizing users in an online classified ad network</a>. <span class="venue">Web Intelligence 2016.</span></li>
-<li><a href="https://aclanthology.org/2023.findings-eacl.125/" rel="noopener" target="_blank">On the role of reviewer expertise in temporal review helpfulness prediction</a>. <span class="venue">EACL 2023.</span></li>
-<li><a href="https://link.springer.com/article/10.1007/s13278-024-01387-7" rel="noopener" target="_blank">Adversarial botometer: adversarial analysis for social bot detection</a>. <span class="venue">SNAM 2024.</span></li>
-</ol></section>
-
-<section id="benchmarking"><h2>Benchmarks</h2><ol>
-<li><a href="https://arxiv.org/abs/2612.39600" rel="noopener" target="_blank">PBench - Benchmarking Relational Provenance Systems (Extended Version)
-</a>. <span class="venue">VLDB 2027 (to appear).</span></li>
-</ol></section>
+<section id="data-integration-transformation-and-cleaning" class="subarea" data-area="Data Integration, Transformation, and Preparation" aria-labelledby="data-integration-transformation-and-cleaning-heading">
+<div class="section-heading"><h3 id="data-integration-transformation-and-cleaning-heading">Data Integration, Transformation, and Preparation</h3><span class="section-count" aria-label="10 publications">10</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2506.16616">LDI: Localized data imputation for text-rich tables</a>
+        <div class="pub-meta"><span class="venue">TaDA@VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2608.04390">EdgeLM: Edge Demonstrations for Language Models&#x27; Table Understandings</a>
+        <div class="pub-meta"><span class="venue">arXiv</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://www.vldb.org/pvldb/vol18/p3826-nobari.pdf">TabulaX: Leveraging Large Language Models for Multi-Class Table Transformations</a>
+        <div class="pub-meta"><span class="venue">VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3701716.3715600">WebTableX: Efficiently discovering web table transformations through sampling</a>
+        <div class="pub-meta"><span class="venue">WWW Companion</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3639279">DTT: An example-driven tabular transformer for joinability by leveraging large language models</a>
+        <div class="pub-meta"><span class="venue">SIGMOD</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://link.springer.com/chapter/10.1007/978-3-031-70626-4_9">GXJoin: Generalized cell transformations for explainable joinability</a>
+        <div class="pub-meta"><span class="venue">ADBIS</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ceur-ws.org/Vol-3462/TADA2.pdf">Table union search with preferences</a>
+        <div class="pub-meta"><span class="venue">TaDA@VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2111.09917">Interactive set discovery</a>
+        <div class="pub-meta"><span class="venue">EDBT</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2022">
+      <span class="pub-year">2022</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/9835195">Efficiently transforming tables for joinability</a>
+        <div class="pub-meta"><span class="venue">ICDE</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2022">
+      <span class="pub-year">2022</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3490100.3516452">BareTQL: An interactive system for searching and extraction of open data tables</a>
+        <div class="pub-meta"><span class="venue">IUI</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="entity-resolution-and-knowledge-grounding" class="subarea" data-area="Entity Resolution and Disambiguation" aria-labelledby="entity-resolution-and-knowledge-grounding-heading">
+<div class="section-heading"><h3 id="entity-resolution-and-knowledge-grounding-heading">Entity Resolution and Disambiguation</h3><span class="section-count" aria-label="6 publications">6</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3583780.3615172">Product entity matching via tabular data</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2022">
+      <span class="pub-year">2022</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3511808.3557673">Probing the robustness of pre-trained language models for entity matching</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2021">
+      <span class="pub-year">2021</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3459637.3482135">Location-aware named entity disambiguation</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2018">
+      <span class="pub-year">2018</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3178876.3186027">A coherent unsupervised model for toponym resolution</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2018">
+      <span class="pub-year">2018</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3178876.3186078">Strategies for geographical scoping and improving a gazetteer</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2016">
+      <span class="pub-year">2016</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/2983323.2983795">Geotagging named entities in news and online documents</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+</section>
+<section id="language-technologies" class="area" data-area="Language Models and Agents" aria-labelledby="language-technologies-heading">
+<div class="section-heading"><h2 id="language-technologies-heading">Language Models and Agents</h2><span class="section-count" aria-label="6 publications">6</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2027">
+      <span class="pub-year">2027</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2604.04204">How Does &quot;English (US)&quot; Become the Default? Triangulating Structural Bias Towards American English Across the LLM Pipeline</a>
+        <div class="pub-meta"><span class="venue">ICLR</span><span class="publication-note">To appear). [</span><a class="project-link" href="https://tafseer-nayeem.github.io/LLM-structural-bias/">Project page <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </li>
+<li class="publication" data-year="2027">
+      <span class="pub-year">2027</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2612.33806">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary</a>
+        <div class="pub-meta"><span class="venue">ICLR</span><span class="publication-note">To appear).[</span><a class="project-link" href="https://tafseer-nayeem.github.io/LexCore/">Project page <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/pdf/2609.05938">SurveyAgent-HKA: A multi-agent framework for scientific survey generation with LLMs and human knowledge augmentation</a>
+        <div class="pub-meta"><span class="venue">Knowledge-Based Systems</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2025.emnlp-main.136/">SurveyGen: Quality-aware scientific survey generation with large language models</a>
+        <div class="pub-meta"><span class="venue">EMNLP</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/pdf/2509.00285">OpinioRAG: Towards generating user-centric opinion highlights from large-scale online reviews</a>
+        <div class="pub-meta"><span class="venue">COLM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2024.emnlp-main.277/">KidLM: Advancing language models for children–early insights and future directions</a>
+        <div class="pub-meta"><span class="venue">EMNLP</span><span class="publication-note award">Best Resource Paper Award</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="web-search-and-question-answering" class="area" data-area="Web Search and Question Answering" aria-labelledby="web-search-and-question-answering-heading">
+<div class="section-heading"><h2 id="web-search-and-question-answering-heading">Web Search and Question Answering</h2><span class="section-count" aria-label="18 publications">18</span></div>
+<section id="web-search-and-ir" class="subarea" data-area="Web Search and Information Retrieval" aria-labelledby="web-search-and-ir-heading">
+<div class="section-heading"><h3 id="web-search-and-ir-heading">Web Search and Information Retrieval</h3><span class="section-count" aria-label="11 publications">11</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2010">
+      <span class="pub-year">2010</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/pdf/10.1145/1772690.1772770">Diversifying web search results</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2010">
+      <span class="pub-year">2010</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/1871437.1871527">Index structures for efficiently searching natural language text</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2009">
+      <span class="pub-year">2009</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/1645953.1646270">Data extraction from the web using wild card queries</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2009">
+      <span class="pub-year">2009</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/1645953.1646274">Answer typing for information retrieval</a>
+        <div class="pub-meta"><span class="venue">CIKM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2006">
+      <span class="pub-year">2006</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/pdf/10.1145/1148170.1148344">Dewild: a tool for searching the web using wild cards</a>
+        <div class="pub-meta"><span class="venue">SIGIR</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2005">
+      <span class="pub-year">2005</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/pdf/10.1145/1062745.1062888">ALVIN: a system for visualizing large networks</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2005">
+      <span class="pub-year">2005</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/1083356.1083413">Bulk loading large collections of hyperlinked resources</a>
+        <div class="pub-meta"><span class="venue">Hypertext and Hypermedia</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2004">
+      <span class="pub-year">2004</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ualberta.scholaris.ca/bitstreams/50165afc-0ddd-4ea6-9c96-8cd5e9152284">Focused co-citation: Improving the retrieval of related pages on the web</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2002">
+      <span class="pub-year">2002</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://www.academia.edu/3144471/An_autonomous_page_ranking_method_for_metasearch_engines">An autonomous page ranking method for metasearch engines</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2000">
+      <span class="pub-year">2000</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://www.sciencedirect.com/science/article/pii/S1389128600000785">What is this page known for? Computing web page reputations</a>
+        <div class="pub-meta"><span class="venue">WWW</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2000">
+      <span class="pub-year">2000</span>
+      <div class="pub-details">
+        <a class="paper-title" href="http://sites.computer.org/debull/A00sept/A00SEP-CD.pdf#page=11">What do the neighbours think? Computing Web page reputations</a>
+        <div class="pub-meta"><span class="venue">IEEE Data Engineering Bulletin</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="qa" class="subarea" data-area="Question Answering" aria-labelledby="qa-heading">
+<div class="section-heading"><h3 id="qa-heading">Question Answering</h3><span class="section-count" aria-label="7 publications">7</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2510.14278">Prism: Agentic retrieval with llms for multi-hop question answering</a>
+        <div class="pub-meta"><span class="venue">EMNLP</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2026">
+      <span class="pub-year">2026</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2026.gem-main.84/">Do nugget-based evaluation patterns generalize to list-QA?</a>
+        <div class="pub-meta"><span class="venue">GEM @ ACL</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2025">
+      <span class="pub-year">2025</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2508.15085">LongRecall: A structured approach for robust recall evaluation in long-form text</a>
+        <div class="pub-meta"><span class="venue">arXiv</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3539618.3592011">Limitations of open-domain question answering benchmarks for document-level reasoning</a>
+        <div class="pub-meta"><span class="venue">SIGIR</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2023.acl-long.307/">Evaluating open-domain question answering in the era of large language models</a>
+        <div class="pub-meta"><span class="venue">ACL</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2022">
+      <span class="pub-year">2022</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/3477495.3531793">Detecting frozen phrases in open-domain question answering</a>
+        <div class="pub-meta"><span class="venue">SIGIR</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2009">
+      <span class="pub-year">2009</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/E09-1076.pdf">Flexible answer typing with discriminative preference ranking</a>
+        <div class="pub-meta"><span class="venue">EACL</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+</section>
+<section id="benchmarking" class="area" data-area="Benchmarks" aria-labelledby="benchmarking-heading">
+<div class="section-heading"><h2 id="benchmarking-heading">Benchmarks</h2><span class="section-count" aria-label="1 publications">1</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2027">
+      <span class="pub-year">2027</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/abs/2612.39600">PBench - Benchmarking Relational Provenance Systems (Extended Version)</a>
+        <div class="pub-meta"><span class="venue">VLDB</span><span class="publication-note">To appear</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="similarity-search" class="area" data-area="Similarity Search" aria-labelledby="similarity-search-heading">
+<div class="section-heading"><h2 id="similarity-search-heading">Similarity Search</h2><span class="section-count" aria-label="7 publications">7</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2008">
+      <span class="pub-year">2008</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://www.vldb.org/pvldb/vol1/1453953.pdf">On efficiently searching trajectories and archival data for historical similarities</a>
+        <div class="pub-meta"><span class="venue">VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2006">
+      <span class="pub-year">2006</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/document/1617387">Efficiently evaluating order preserving similarity queries over historical market-basket data</a>
+        <div class="pub-meta"><span class="venue">ICDE</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2005">
+      <span class="pub-year">2005</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://web.archive.org/web/20170705095840id_/http://webdocs.cs.ualberta.ca/~drafiei/papers/xml-sim05.pdf">Finding syntactic similarities between XML documents</a>
+        <div class="pub-meta"><span class="venue">Hypertext and Hypermedia</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2002">
+      <span class="pub-year">2002</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/iel5/69/19002/00877502.pdf">Querying time series data based on similarity</a>
+        <div class="pub-meta"><span class="venue">TKDE</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2002">
+      <span class="pub-year">2002</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/10.1007/s007780100059">Efficient retrieval of similar shapes</a>
+        <div class="pub-meta"><span class="venue">VLDB Journal</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="1998">
+      <span class="pub-year">1998</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://arxiv.org/pdf/cs.DB/9809033">Efficient retrieval of similar time series</a>
+        <div class="pub-meta"><span class="venue">FODO</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="1997">
+      <span class="pub-year">1997</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/10.1145/253262.253264">Similarity-based queries for time series data</a>
+        <div class="pub-meta"><span class="venue">SIGMOD</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="streaming-data-management" class="area" data-area="Streaming Data Management" aria-labelledby="streaming-data-management-heading">
+<div class="section-heading"><h2 id="streaming-data-management-heading">Streaming Data Management</h2><span class="section-count" aria-label="4 publications">4</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2019">
+      <span class="pub-year">2019</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/document/8731409">Top-k frequent term queries on streaming data</a>
+        <div class="pub-meta"><span class="venue">ICDE</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2019">
+      <span class="pub-year">2019</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8613820">Similarity join and similarity self-join size estimation in a streaming environment</a>
+        <div class="pub-meta"><span class="venue">TKDE</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2007">
+      <span class="pub-year">2007</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://webdocs.cs.ualberta.ca/~drafiei/papers/cmm.pdf">New estimation algorithms for streaming data: Count-min can do more</a>
+        <div class="pub-meta"></div>
+      </div>
+    </li>
+<li class="publication" data-year="2006">
+      <span class="pub-year">2006</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/pdf/10.1145/1142473.1142477">Approximately detecting duplicates for streaming data using stable bloom filters</a>
+        <div class="pub-meta"><span class="venue">SIGMOD</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="database-systems" class="area" data-area="Storage and Indexing" aria-labelledby="database-systems-heading">
+<div class="section-heading"><h2 id="database-systems-heading">Storage and Indexing</h2><span class="section-count" aria-label="2 publications">2</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2012">
+      <span class="pub-year">2012</span>
+      <div class="pub-details">
+        <a class="paper-title" href="http://vldb.org/pvldb/vol5/p1316_piroozchubak_vldb2012.pdf">Efficient indexing and querying over syntactically annotated trees</a>
+        <div class="pub-meta"><span class="venue">VLDB</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2006">
+      <span class="pub-year">2006</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://link.springer.com/chapter/10.1007/11823728_3">Bulk loading a linear hash file</a>
+        <div class="pub-meta"><span class="venue">DaWAK</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+<section id="data-mining-and-network-analysis" class="area" data-area="Data Mining and Network Analysis" aria-labelledby="data-mining-and-network-analysis-heading">
+<div class="section-heading"><h2 id="data-mining-and-network-analysis-heading">Data Mining and Network Analysis</h2><span class="section-count" aria-label="8 publications">8</span></div>
+<ul class="publication-list">
+<li class="publication" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://link.springer.com/article/10.1007/s13278-024-01387-7">Adversarial botometer: adversarial analysis for social bot detection</a>
+        <div class="pub-meta"><span class="venue">SNAM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://aclanthology.org/2023.findings-eacl.125/">On the role of reviewer expertise in temporal review helpfulness prediction</a>
+        <div class="pub-meta"><span class="venue">EACL</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2016">
+      <span class="pub-year">2016</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://epubs.siam.org/doi/abs/10.1137/1.9781611974348.4">Finding surprisingly frequent patterns of variable lengths in sequence data</a>
+        <div class="pub-meta"><span class="venue">SDM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2016">
+      <span class="pub-year">2016</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/7817105">Tracking User Activities and Marketplace Dynamics in Classified Ads</a>
+        <div class="pub-meta"><span class="venue">WI</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2016">
+      <span class="pub-year">2016</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/2912845.2912849">Characterizing users in an online classified ad network</a>
+        <div class="pub-meta"><span class="venue">Web Intelligence</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2013">
+      <span class="pub-year">2013</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/abs/10.1145/2492517.2492527">Predicting political preference of Twitter users</a>
+        <div class="pub-meta"><span class="venue">SNAM</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2012">
+      <span class="pub-year">2012</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://dl.acm.org/doi/pdf/10.1145/2309996.2310001">Leveraging editor collaboration patterns in Wikipedia</a>
+        <div class="pub-meta"><span class="venue">Hypertext and Hypermedia</span></div>
+      </div>
+    </li>
+<li class="publication" data-year="2005">
+      <span class="pub-year">2005</span>
+      <div class="pub-details">
+        <a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/1532819">Effectively visualizing large networks through sampling</a>
+        <div class="pub-meta"><span class="venue">IEEE Visualization</span></div>
+      </div>
+    </li>
+</ul>
+</section>
+    </article>
+  </div>
+</main>
+<footer><div class="container"><span>Davood Rafiei · University of Alberta</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const papers = all('.publication');
+  const areas = all('.area');
+  const sections = all('.area, .subarea');
+  const lists = all('.publication-list');
+  const links = all('[data-nav]');
+  const search = $('#search'), year = $('#year'), sort = $('#sort');
+  const normalize = text => text.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+  const index = new Map(papers.map(p => {
+    const parent = p.closest('.area').dataset.area;
+    const sub = p.closest('.subarea')?.dataset.area || '';
+    return [p, normalize(p.textContent + ' ' + parent + ' ' + sub)];
+  }));
+  [...new Set(papers.map(p => p.dataset.year))].sort((a,b) => Number(b)-Number(a))
+    .forEach(y => year.add(new Option(y,y)));
+  const originalOrder = new Map(papers.map((p,i) => [p,i]));
+  function update() {
+    const tokens = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    let total = 0;
+    papers.forEach(p => {
+      const visible = (!year.value || p.dataset.year === year.value) && tokens.every(t => index.get(p).includes(t));
+      p.hidden = !visible;
+      if (visible) total++;
+    });
+    for (const section of sections) {
+      const n = section.querySelectorAll('.publication:not([hidden])').length;
+      section.hidden = !n;
+      const count = section.querySelector(':scope > .section-heading > .section-count');
+      count.textContent = n;
+      count.setAttribute('aria-label', n + (n === 1 ? ' publication' : ' publications'));
+    }
+    links.forEach(a => {
+      const section = document.getElementById(a.dataset.nav);
+      a.closest('li').hidden = section.hidden;
+      a.querySelector('.nav-count').textContent = section.querySelector(':scope > .section-heading > .section-count').textContent;
+      if (section.hidden) a.removeAttribute('aria-current');
+    });
+    const visibleAreas = areas.filter(a => !a.hidden).length;
+    $('#result-status').textContent = 'Showing ' + total + ' of ' + papers.length + ' publications across ' + visibleAreas + ' research ' + (visibleAreas === 1 ? 'area' : 'areas') + '.';
+    $('.no-results').hidden = total !== 0;
+    $('.sidebar').hidden = total === 0;
+    updateActive();
+  }
+  function reorder() {
+    for (const list of lists) {
+      const direction = sort.value === 'asc' ? 1 : -1;
+      [...list.children].sort((a,b) => direction * (Number(a.dataset.year) - Number(b.dataset.year)) || originalOrder.get(a)-originalOrder.get(b))
+        .forEach(p => list.append(p));
+    }
+  }
+  function updateActive() {
+    const visible = areas.filter(a => !a.hidden);
+    if (!visible.length) return;
+    const active = visible.filter(a => a.getBoundingClientRect().top <= 90).pop() || visible[0];
+    for (const a of links) {
+      if (a.dataset.nav === active.id) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  search.addEventListener('input', update);
+  year.addEventListener('change', update);
+  sort.addEventListener('change', () => {reorder(); updateActive();});
+  $('#reset').addEventListener('click', () => {search.value='';year.value='';sort.value='desc';reorder();update();search.focus();});
+  let framePending = false;
+  window.addEventListener('scroll', () => {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(() => {updateActive();framePending=false;});
+  }, {passive:true});
+  update();
+  $('.tools').hidden = false;
+})();
+</script>
+</body>
+</html>
