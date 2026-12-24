@@ -34,8 +34,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em}
 h1{font-size:clamp(2.35rem,4vw,3.4rem);font-weight:500;line-height:1.12;margin:0 0 18px}
 .hero-bottom{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px}
-.summary{margin:0;font-size:.94rem;color:var(--muted)}
-.summary strong{color:var(--ink);font-weight:650}
 .profile-links{display:flex;align-items:center;gap:20px;font-size:.93rem;font-weight:600}
 .profile-links a{text-decoration:none}
 .profile-links a:hover{text-decoration:underline}
@@ -142,7 +140,6 @@ a{color:#111}
     <p class="eyebrow">Professor of Computing Science · University of Alberta</p>
     <h1>Publications by research area</h1>
     <div class="hero-bottom">
-      <p class="summary"><strong>84</strong> publications · <strong>9</strong> research areas · 1997–2027</p>
       <div class="profile-links" aria-label="Bibliographic profiles">
         <a href="https://scholar.google.com/citations?hl=en&amp;user=lNxSDIwAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar <span aria-hidden="true">↗</span></a>
         <a href="https://dblp.org/pid/r/DRafiei.html">DBLP <span aria-hidden="true">↗</span></a>
@@ -884,7 +881,15 @@ a{color:#111}
       if (section.hidden) a.removeAttribute('aria-current');
     });
     const visibleAreas = areas.filter(a => !a.hidden).length;
-    $('#result-status').textContent = 'Showing ' + total + ' of ' + papers.length + ' publications across ' + visibleAreas + ' research ' + (visibleAreas === 1 ? 'area' : 'areas') + '.';
+    const visibleYears = papers
+      .filter(p => !p.hidden && /^\d{4}$/.test(p.dataset.year))
+      .map(p => Number(p.dataset.year));
+    const firstYear = Math.min(...visibleYears);
+    const lastYear = Math.max(...visibleYears);
+    const dateRange = visibleYears.length
+      ? ' (' + firstYear + (firstYear === lastYear ? '' : '–' + lastYear) + ')'
+      : '';
+    $('#result-status').textContent = 'Showing ' + total + ' of ' + papers.length + ' publications across ' + visibleAreas + ' research ' + (visibleAreas === 1 ? 'area' : 'areas') + dateRange + '.';
     $('.no-results').hidden = total !== 0;
     $('.sidebar').hidden = total === 0;
     updateActive();
